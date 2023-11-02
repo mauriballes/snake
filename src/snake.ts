@@ -20,7 +20,19 @@ class Snake {
         this._color = chunk_color
     }
 
-    move(limitX: number, limitY: number){
+    public set direction(direction: string) {
+        if (direction === 'U' && this._direction !== 'D'){
+            this._direction = direction
+        } else if (direction === 'D' && this._direction !== 'U'){
+            this._direction = direction
+        } else if (direction === 'L' && this._direction !== 'R'){
+            this._direction = direction
+        } else if (direction === 'R' && this._direction !== 'L'){
+            this._direction = direction
+        }
+    }
+
+    public move(limitX: number, limitY: number){
         // Move all the body, except head
         for (let i: number = this._chunks.length - 1; i > 0; i--){
             this._chunks[i].x = this._chunks[i-1].x
@@ -51,7 +63,7 @@ class Snake {
         }
     }
 
-    draw(context: CanvasRenderingContext2D){
+    public draw(context: CanvasRenderingContext2D){
         context.fillStyle = this._color
         for(let i: number = 0; i < this._chunks.length; i++){
             context.fillRect(this._chunks[i].x, this._chunks[i].y, this._thickness, this._thickness)

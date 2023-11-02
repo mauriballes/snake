@@ -23,7 +23,34 @@ const init = () => {
     alert("Game Error: Cannot initialize correctly")
   }
 
+  // Set controls
+  document.addEventListener('keypress', keypressConfiguration)
+  const arrows: NodeListOf<HTMLElement> = document.querySelectorAll('.arrow')
+  for (let arrow of arrows) {
+    arrow.addEventListener("click", () => {
+      setSnakeDirection(arrow.dataset.key || "")
+    })
+  }
+
+  // Init animations
   window.requestAnimationFrame(gameLoop)
+}
+
+const keypressConfiguration = (event: KeyboardEvent) => {
+  const keyName: string = event.key
+  setSnakeDirection(keyName)
+}
+
+const setSnakeDirection = (key: string) => {
+  if(key.toUpperCase() === 'W'){
+    snake.direction = 'U'
+  } else if(key.toUpperCase() === 'S'){
+    snake.direction = 'D'
+  } else if(key.toUpperCase() === 'A'){
+    snake.direction = 'L'
+  } else if(key.toUpperCase() === 'D'){
+    snake.direction = 'R'
+  }
 }
 
 const gameLoop = () => {
@@ -32,7 +59,7 @@ const gameLoop = () => {
   draw()
 
   //Move on 45
-  if(frames === 45){
+  if(frames === 30){
     frames = 0
 
     snake.move(WIDTH, HEIGHT)
