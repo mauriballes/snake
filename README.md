@@ -11,7 +11,7 @@ Play it at <https://snake-game.mauriballes.com/> (also served at <https://snake-
 
 ## Requirements
 
-- Node.js 26 LTS (pinned to `26.14.0` in [`.node-version`](.node-version)). Any Node `^20.19.0 || >=22.12.0` works, as declared in `package.json` `engines`; older versions such as Node 18 cannot run the TypeScript 7 compiler.
+- Node.js 26 LTS (pinned to `26.15.0` in [`.node-version`](.node-version)). Any Node `^20.19.0 || >=22.12.0` works, as declared in `package.json` `engines`; older versions such as Node 18 cannot run Vite 8.
 - npm (bundled with Node).
 
 | Tool | Version |
